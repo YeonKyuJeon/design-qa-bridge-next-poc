@@ -8,9 +8,9 @@ const require = createRequire(import.meta.url);
 // JSX 호스트 요소에 data-source / data-component를 주입한다.
 const loaderPath = require.resolve("design-qa-loader");
 
-// dev이거나, preview 빌드에서 명시적으로 켠 경우에만 활성화
-const designQaEnabled =
-  process.env.NODE_ENV !== "production" || process.env.DESIGN_QA === "1";
+// PoC는 항상 켠다. 실제 서비스에서는 dev/staging/production 환경이 따로 분리되므로,
+// preview 환경의 빌드 설정에서만 이 로더를 등록하면 된다.
+const designQaEnabled = true;
 
 const nextConfig: NextConfig = {
   ...(designQaEnabled && {
