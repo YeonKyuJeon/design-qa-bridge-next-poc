@@ -45,3 +45,28 @@ curl -s http://localhost:3000 | grep -o 'data-source="[^"]*" data-component="[^"
 `turbopack.root`를 상위 디렉토리로 올려 두었다. 로더가 프로젝트 루트 밖
 (`../design-qa-bridge/loader`)에 링크돼 있어서 필요한 설정이다.
 npm 배포본(`pnpm add -D design-qa-loader`)을 쓰면 이 설정은 필요 없다.
+
+## Preview 타겟 지정
+
+익스텐션은 URL 패턴이 아니라 **페이지가 스스로 밝힌 메타 태그**로 대상 PR을 정한다.
+
+```html
+<meta name="design-qa:repo" content="owner/name" />
+<meta name="design-qa:pr" content="1234" />
+```
+
+`app/layout.tsx`의 `metadata.other`가 환경변수를 읽어 넣는다:
+
+```bash
+# .env.local (실제 파이프라인에서는 CI가 주입)
+NEXT_PUBLIC_DQA_REPO=owner/name
+NEXT_PUBLIC_DQA_PR=1234
+```
+
+확인:
+
+```bash
+curl -s http://localhost:3000 | grep 'design-qa:'
+```
+
+메타 태그가 없으면 익스텐션은 "대상 아님"으로 표시하고 아무 동작도 하지 않는다.
