@@ -1,3 +1,8 @@
+allowBuilds:
+  sharp: false
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+minimumReleaseAgeExclude:
+  # 우리가 직접 배포한 패키지라 24시간 대기 정책에서 제외한다
+  - design-qa-loader

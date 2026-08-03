@@ -1,5 +1,6 @@
 import { Button } from "@/components/Button";
 import { Card, Stat } from "@/components/Card";
+import { Notice } from "@/components/Notice";
 
 export default function Home() {
   return (
@@ -25,6 +26,13 @@ export default function Home() {
             이 카드의 간격·색·라운드를 익스텐션으로 조작하면 미리보기가 즉시
             반영됩니다. 확정하면 PR 코멘트로 게시됩니다.
           </Card>
+        </div>
+
+        <div className="mt-6">
+          <Notice>
+            이 알림 박스는 디자인이 확정되지 않았습니다. 익스텐션으로 간격과 색을
+            조정한 뒤 PR에 반영해주세요.
+          </Notice>
         </div>
 
         <div className="mt-6 flex gap-2">
