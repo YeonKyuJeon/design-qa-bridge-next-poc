@@ -15,13 +15,13 @@ const designQaEnabled = true;
 const nextConfig: NextConfig = {
   ...(designQaEnabled && {
     turbopack: {
-      // 로더를 로컬 링크(../design-qa-bridge/loader)로 쓰는 PoC 구성이라,
-      // 프로젝트 루트 밖 파일을 resolve할 수 있도록 root를 상위로 올린다.
-      // npm 배포본(node_modules)을 쓰면 이 설정은 필요 없다.
       root: path.join(import.meta.dirname, ".."),
       // 파일명 기준 매칭. 로더가 node_modules를 자체적으로 건너뛴다.
       rules: {
-        "*.{tsx,jsx}": {
+        "*.tsx": {
+          loaders: [{ loader: loaderPath, options: {} }],
+        },
+        "*.jsx": {
           loaders: [{ loader: loaderPath, options: {} }],
         },
       },
